@@ -1,0 +1,252 @@
+/**
+ * Plus Closet – Brand Identity
+ * Warm, feminine, empowering palette for women ages 24–29
+ * Typography: Playfair Display (headings) + Inter (body)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+
+:root {
+  /* ── Brand Colors ── */
+  --pc-primary:        #C2185B;   /* Deep Rose/Magenta – CTAs, buttons, accents */
+  --pc-primary-hover:  #AD1457;   /* Darker rose on hover */
+  --pc-primary-light:  #FCE4EC;   /* Soft blush – backgrounds, highlights */
+  --pc-secondary:      #F8BBD0;   /* Soft Blush */
+  --pc-accent:         #FF6F91;   /* Coral Pink – hover states, badges */
+  --pc-gold:           #F9A825;   /* Warm Gold – sale badges, "New" tags */
+  --pc-gold-light:     #FFF8E1;   /* Gold tint background */
+
+  /* ── Neutrals ── */
+  --pc-dark:           #1C1C2E;   /* Deep Navy – text, headers */
+  --pc-text:           #2D2D2D;   /* Body text */
+  --pc-text-muted:     #6B6B6B;   /* Muted / secondary text */
+  --pc-border:         #EDEDED;   /* Borders, dividers */
+  --pc-bg:             #FFFFFF;   /* White backgrounds */
+  --pc-bg-alt:         #FFF5F7;   /* Warm white – page background */
+  --pc-bg-hover:       #FFF0F3;   /* Hover background */
+  --pc-bg-section:     #FDF6F8;   /* Section backgrounds */
+
+  /* ── UI Tokens ── */
+  --pc-radius:         6px;
+  --pc-radius-card:    12px;
+  --pc-radius-pill:    50px;
+  --pc-shadow:         0 2px 8px rgba(194, 24, 91, 0.08);
+  --pc-shadow-hover:   0 6px 20px rgba(194, 24, 91, 0.15);
+  --pc-shadow-card:    0 1px 4px rgba(0, 0, 0, 0.07);
+
+  /* ── Typography ── */
+  --pc-font-heading:   'Playfair Display', Georgia, 'Times New Roman', serif;
+  --pc-font-body:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* ── Legacy aliases (keep old --td- vars working for existing components) ── */
+  --td-green:          var(--pc-primary);
+  --td-green-hover:    var(--pc-primary-hover);
+  --td-green-light:    var(--pc-primary-light);
+  --td-text:           var(--pc-text);
+  --td-text-muted:     var(--pc-text-muted);
+  --td-border:         var(--pc-border);
+  --td-bg:             var(--pc-bg);
+  --td-bg-alt:         var(--pc-bg-alt);
+  --td-bg-hover:       var(--pc-bg-hover);
+  --td-radius:         var(--pc-radius);
+  --td-radius-card:    var(--pc-radius-card);
+  --td-shadow:         var(--pc-shadow-card);
+  --td-shadow-hover:   var(--pc-shadow-hover);
+  --td-font:           var(--pc-font-body);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--pc-font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--pc-text);
+  background-color: var(--pc-bg-alt);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Headings use Playfair Display ── */
+h1, h2, h3, h4, h5, h6,
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+  font-family: var(--pc-font-heading);
+  color: var(--pc-dark);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* ── Links ── */
+a {
+  color: var(--pc-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--pc-primary-hover);
+  text-decoration: underline;
+}
+
+/* ── Buttons – primary = Deep Rose ── */
+.btn-primary,
+.bg-primary {
+  background-color: var(--pc-primary) !important;
+  border-color: var(--pc-primary) !important;
+  color: #fff !important;
+  font-family: var(--pc-font-body);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover,
+.bg-primary:hover {
+  background-color: var(--pc-primary-hover) !important;
+  border-color: var(--pc-primary-hover) !important;
+  box-shadow: var(--pc-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline-primary {
+  color: var(--pc-primary);
+  border-color: var(--pc-primary);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--pc-primary-light);
+  color: var(--pc-primary-hover);
+  border-color: var(--pc-primary-hover);
+}
+
+/* Secondary button – blush outline */
+.btn-outline-secondary {
+  color: var(--pc-text-muted);
+  border-color: var(--pc-border);
+  transition: all 0.2s ease;
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--pc-bg-hover);
+  color: var(--pc-primary);
+  border-color: var(--pc-primary);
+}
+
+/* ── Cards ── */
+.card {
+  border-radius: var(--pc-radius-card);
+  border: 1px solid var(--pc-border);
+  box-shadow: var(--pc-shadow-card);
+  background: var(--pc-bg);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover {
+  box-shadow: var(--pc-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* ── Dropdowns ── */
+.dropdown-menu {
+  border-radius: var(--pc-radius);
+  border: 1px solid var(--pc-border);
+  box-shadow: var(--pc-shadow-hover);
+  font-family: var(--pc-font-body);
+}
+
+.dropdown-item:hover,
+.dropdown-item.active {
+  background-color: var(--pc-primary-light);
+  color: var(--pc-primary-hover);
+}
+
+/* ── Form controls ── */
+.form-control,
+.form-select {
+  font-family: var(--pc-font-body);
+  border-color: var(--pc-border);
+  border-radius: var(--pc-radius);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--pc-primary);
+  box-shadow: 0 0 0 0.2rem rgba(194, 24, 91, 0.18);
+  outline: none;
+}
+
+/* ── Badge variants ── */
+.badge-new {
+  background-color: var(--pc-gold);
+  color: var(--pc-dark);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--pc-radius-pill);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-sale {
+  background-color: var(--pc-primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--pc-radius-pill);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── Utility: section headings ── */
+.section-heading {
+  font-family: var(--pc-font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--pc-dark);
+  margin-bottom: 0.25rem;
+}
+
+.section-subheading {
+  font-family: var(--pc-font-body);
+  font-size: 1rem;
+  color: var(--pc-text-muted);
+  margin-bottom: 2rem;
+}
+
+/* ── Sidebar links (legacy) ── */
+.sidebar a.my-custom-link { color: var(--pc-primary); text-decoration: none; }
+.sidebar a.my-custom-link:hover { color: var(--pc-primary-hover); }
+.sidebar a.hot-pink { color: var(--pc-primary); }
+.sidebar a.deep-green { color: var(--pc-primary-hover); }
+
+/* ── Bootstrap dropdown hover open ── */
+.dropdown:hover > .dropdown-menu { display: block; }
+.dropdown > .dropdown-toggle:active { pointer-events: none; }
+
+/* ── Scrollbar styling (webkit) ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--pc-bg-alt); }
+::-webkit-scrollbar-thumb { background: var(--pc-secondary); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--pc-accent); }
+
+/* ── Selection color ── */
+::selection {
+  background-color: var(--pc-primary-light);
+  color: var(--pc-primary);
+}

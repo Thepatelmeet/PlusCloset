@@ -1,0 +1,208 @@
+/**
+ * Filename: AdminPage.css
+ * Purpose: Styles for the AdminPage.jsx component.
+ * 
+ * Date: 2025--10-01
+ */   
+
+.admin-dashboard {
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.stats-card {
+    transition: transform 0.2s ease-in-out;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stats-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.admin-table {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.admin-table .table th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+    color: #495057;
+}
+
+.admin-table .table td {
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f3f4;
+}
+
+.admin-table .table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+}
+
+.search-controls {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.bulk-actions {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 6px;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.admin-btn-group .btn {
+    margin-right: 0.25rem;
+}
+
+.admin-btn-group .btn:last-child {
+    margin-right: 0;
+}
+
+.loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+}
+
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.admin-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+    border-radius: 8px;
+}
+
+.admin-header h1 {
+    margin: 0;
+    font-weight: 300;
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+    border-bottom: 2px solid #dee2e6;
+    background: white;
+    border-radius: 8px 8px 0 0;
+    padding: 0.5rem 1rem 0;
+}
+
+.nav-tabs .nav-link {
+    border: none;
+    color: #6c757d;
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover {
+    color: #495057;
+    background-color: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+}
+
+.nav-tabs .nav-link.active {
+    color: #667eea;
+    background-color: white;
+    border-bottom: 3px solid #667eea;
+}
+
+/* Category Cards */
+.category-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.category-card i {
+    margin-bottom: 0.5rem;
+}
+
+/* Sales Section */
+.sales-section .card,
+.visitors-section .card,
+.overview-section .card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+/* Stats Cards with Colors */
+.stats-card.bg-primary,
+.stats-card.bg-success,
+.stats-card.bg-info,
+.stats-card.bg-warning {
+    color: white;
+}
+
+.stats-card.bg-primary h2,
+.stats-card.bg-primary h3,
+.stats-card.bg-success h2,
+.stats-card.bg-success h3,
+.stats-card.bg-info h2,
+.stats-card.bg-info h3,
+.stats-card.bg-warning h2,
+.stats-card.bg-warning h3 {
+    color: white;
+}
+
+/* Recent Sales Table */
+.sales-section .table thead th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+}
+
+/* Visitor Icons */
+.visitors-section i {
+    margin-bottom: 1rem;
+}
+
+/* Overview Section */
+.overview-section h2,
+.sales-section h2,
+.visitors-section h2,
+.listings-section h2 {
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .admin-table {
+        font-size: 0.875rem;
+    }
+
+    .stats-card {
+        margin-bottom: 1rem;
+    }
+
+    .search-controls .row>div {
+        margin-bottom: 1rem;
+    }
+}

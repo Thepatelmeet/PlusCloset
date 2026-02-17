@@ -1,0 +1,15 @@
+Instructions for running the React frontend.
+
+1. open CMD
+
+2. navigate to the project directory with:
+
+cd .../frontend
+
+3. run the following command first if vite is not installed:
+
+npm install
+
+4. finally, start the development server with:
+
+npm run dev

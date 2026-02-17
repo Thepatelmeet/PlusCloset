@@ -1,0 +1,60 @@
+@startuml
+actor User
+participant "Frontend\n(React)" as FE
+participant "FileUploadController\n(Backend Controller)" as FileUploadController
+participant "FileStorageService\n(Backend Service)" as FileStorageService
+participant "ListingController\n(Backend Controller)" as ListingController
+participant "ListingRepository\n(Backend Repository)" as ListingRepo
+database "Filesystem\n../frontend/public/images/listings" as FS
+database "MySQL" as DB
+
+' User opens create listing page and adds photos
+User -> FE: Navigate to /create-listing
+FE -> FE: handlePhotoUpload(label, e)\n(set state: photos[label] = {file, preview})
+
+' When user clicks UPLOAD or SAVE DRAFT the frontend uploads images first
+FE -> FE: handleSubmit() / handleSaveDraft()
+FE -> FE: for each photo -> uploadImage(file)
+
+' Frontend upload request to backend upload endpoint
+FE -> FileUploadController: POST /api/upload/image\nuploadImage(file) (FormData 'file')
+FileUploadController -> FileStorageService: fileStorageService.storeFile(MultipartFile file)
+FileStorageService -> FS: write file (UUID filename)
+FS --> FileStorageService: stored filename/path
+FileStorageService --> FileUploadController: "/images/listings/{uuid}.jpg"
+FileUploadController --> FE: 200 OK { "path": "/images/listings/{uuid}.jpg", "message": "File uploaded successfully" }
+
+note right of FE
+uploadImage(file) returns the returned path
+FE collects all returned paths into imagePaths[]
+end note
+
+' After all images uploaded, frontend posts listing with image paths
+FE -> ListingController: POST /api/listings/with-images\ncreateListingWithImages(CreateListingRequest { imagePaths, title, brand, ... , resellerId, status })
+ListingController -> ListingRepo: listingRepository.save(listing) -- persist Listing
+ListingRepo -> DB: INSERT listings ...
+DB --> ListingRepo: saved Listing with id
+ListingRepo --> ListingController: savedListing
+
+alt imagePaths present
+ListingController -> ListingRepo: create ListingImage(path, savedListing) for each path
+ListingRepo -> DB: INSERT listing_files (or listing_images) rows
+DB --> ListingRepo: rows inserted
+ListingRepo --> ListingController: updated savedListing (with images)
+end
+
+ListingController --> FE: 200 OK { saved Listing DTO / entity }
+FE --> User: Render success (alert + reset form)
+
+' Optional: frontend remove preview (client-side only) vs delete endpoint available
+FE -> FE: handleRemovePhoto(label) (client-side state remove)
+opt If frontend wanted to delete a previously uploaded file
+FE -> FileUploadController: DELETE /api/upload/image?path=/images/listings/{uuid}.jpg\ndeleteImage(path)
+FileUploadController -> FileStorageService: fileStorageService.deleteFile(path)
+FileStorageService -> FS: delete file {uuid}.jpg
+FS --> FileStorageService: delete OK
+FileStorageService --> FileUploadController: success
+FileUploadController --> FE: 200 OK { message: "File deleted successfully" }
+end
+
+@enduml

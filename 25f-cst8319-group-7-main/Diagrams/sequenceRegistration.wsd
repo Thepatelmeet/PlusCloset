@@ -1,0 +1,45 @@
+@startuml
+title User Registration and Verification Sequence with Activation
+
+actor User
+participant "Frontend (React)" as FE
+participant "Backend\n(Controller/Service/Repository Layers)" as Backend
+database "MySQL" as DB
+participant "Email Server\n(Stalwart local\nor\nGoDaddy SMTP)" as Mail
+
+' 1. Registration Submission
+User -> FE: Navigate to /register
+activate FE
+FE -> Backend: POST /api/auth/register (username, email, password)
+activate Backend
+Backend -> DB: INSERT INTO users (pending status, hashed password, email)
+activate DB
+DB --> Backend: User record created
+deactivate DB
+
+' 2. Email Sending
+Backend -> Mail: Send verification email\n(with token/link)
+activate Mail
+Mail --> User: Verification email delivered
+deactivate Mail
+deactivate Backend
+
+' 3. Verification Click
+User -> FE: Click verification link
+activate FE
+
+' 4. Verification Processing
+FE -> Backend: GET /api/auth/verify?token=...
+activate Backend
+Backend -> DB: UPDATE users SET status='ACTIVE' WHERE token=?
+activate DB
+DB --> Backend: User activated
+deactivate DB
+
+' 5. Final Confirmation
+Backend --> FE: JSON (registration success)
+deactivate Backend
+FE --> User: Render confirmation / redirect to login
+deactivate FE
+
+@enduml

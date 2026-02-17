@@ -1,0 +1,2 @@
+// to run maven sprint-boot backend
+mvn spring-boot:run

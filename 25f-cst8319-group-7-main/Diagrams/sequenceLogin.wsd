@@ -1,0 +1,32 @@
+@startuml
+title User Login Sequence with Activation
+
+actor User
+participant "Frontend (React)" as FE
+participant "Backend\n(Controller/Service/Repository Layers)" as Backend
+database "MySQL" as DB
+
+' 1. User Interaction (Initial Load)
+User -> FE: Navigate to /login
+activate FE
+
+' 2. Login Request
+FE -> Backend: POST /api/auth/login (username, password)
+activate Backend
+
+' 3. Database Lookup
+Backend -> DB: SELECT * FROM users WHERE username = ?
+activate DB
+DB --> Backend: User record (hashed password, status)
+deactivate DB
+
+' 4. Backend Processing
+Backend -> Backend: Verify password hash\nGenerate JWT/Session
+Backend --> FE: JSON (auth token, user info)
+deactivate Backend
+
+' 5. Final Display
+FE --> User: Redirect/render dashboard
+deactivate FE
+
+@enduml

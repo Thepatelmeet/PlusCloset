@@ -1,0 +1,228 @@
+@startuml
+skinparam {
+    hideMethods true
+    hideStereotype true
+    defaultFontName Helvetica
+    activityBorderColor Black
+    classBorderColor Black
+    arrowColor #333333
+    classBackgroundColor #E1F5FE
+}
+
+left to right direction
+
+' =========================
+' 1. USERS & ROLES (RBAC)
+' =========================
+
+entity users {
+    *id: BIGINT <<PK>>
+    --
+    username: VARCHAR(100) <<Unique>>
+    email: VARCHAR(150) <<Unique>>
+    password_hash: VARCHAR(255)
+    first_name: VARCHAR(100)
+    last_name: VARCHAR(100)
+    telephone: VARCHAR(20)
+    provider: VARCHAR(50)
+    provider_id: VARCHAR(255)
+    status: VARCHAR(20)
+    created_at: TIMESTAMP
+    updated_at: TIMESTAMP
+}
+
+entity roles {
+    *id: BIGINT <<PK>>
+    --
+    name: VARCHAR(50) <<Unique>>
+}
+
+entity user_roles {
+  *user_id: BIGINT <<PK, FK>>
+  *role_id: BIGINT <<PK, FK>>
+}
+
+' Users <-> Roles (Many-to-Many)
+users "1" ||--o{ "\n0..*" user_roles : has
+roles "1" ||--o{ "\n0..*" user_roles : assigned to
+user_roles -- users : user_id
+user_roles -- roles : role_id
+
+' =========================
+' 1a. VERIFICATION TOKENS
+' =========================
+
+entity user_verification_tokens {
+    *id: BIGINT <<PK>>
+    --
+    user_id: BIGINT <<FK>>
+    token: VARCHAR(255) <<Unique>>
+    created_at: TIMESTAMP
+    expires_at: TIMESTAMP
+}
+
+' Relationship: each user can have 0..* tokens
+users "1" ||--o{ "\n0..*" user_verification_tokens : has tokens
+user_verification_tokens -- users : user_id
+
+' =========================
+' 2. LISTINGS & IMAGES
+' =========================
+
+entity listings {
+    *id: BIGINT <<PK>>
+    --
+    title: VARCHAR(200)
+    brand: VARCHAR(100)
+    size: VARCHAR(50)
+    category: VARCHAR(100)
+    description: TEXT
+    price: DECIMAL(10,2)
+    status: VARCHAR(20)
+    reseller_id: BIGINT <<FK>>
+    approved_by: BIGINT <<FK>>
+    created_at: TIMESTAMP
+    updated_at: TIMESTAMP
+    deleted_at: TIMESTAMP
+}
+
+entity listing_files {
+    *id: BIGINT <<PK>>
+    --
+    listing_id: BIGINT <<FK>>
+    file_path: VARCHAR(255)
+    file_type: VARCHAR(50)
+    file_size: BIGINT
+    is_main_image: BOOLEAN
+    uploaded_at: TIMESTAMP
+}
+
+users "\n1" ||--o{ "\n0..*" listings : reseller_id (Resells)
+users "\n1" ||--o{ "\n0..*" listings : approved_by (Approves)
+listings "\n1" ||--|{ "\n1..*" listing_files : has photos
+
+' =========================
+' 3. E-COMMERCE (CART & PAYMENTS)
+' =========================
+
+entity carts {
+    *id: BIGINT <<PK>>
+    --
+    user_id: BIGINT <<FK>>
+    status: VARCHAR(20)
+    created_at: TIMESTAMP
+    updated_at: TIMESTAMP
+}
+
+entity cart_items {
+    *id: BIGINT <<PK>>
+    --
+    cart_id: BIGINT <<FK>>
+    listing_id: BIGINT <<FK>>
+    quantity: INT
+}
+
+entity payments {
+    *id: BIGINT <<PK>>
+    --
+    cart_id: BIGINT <<FK>>
+    amount: DECIMAL(10,2)
+    status: VARCHAR(20)
+    provider: VARCHAR(100)
+    transaction_ref: VARCHAR(255)
+    created_at: TIMESTAMP
+}
+
+users "1" ||--o| "\n0..1" carts : owns
+carts "1" ||--|{ "\n1..*" cart_items : contains
+listings "1" ||--o{ "\n0..*" cart_items : is in
+carts "1" ||--o{ "\n0..1" payments : processed via
+
+' =========================
+' 4. COMMUNITY & INTERACTION
+' =========================
+
+entity likes {
+    *id: BIGINT <<PK>>
+    --
+    listing_id: BIGINT <<FK, Unique Index>>
+    user_id: BIGINT <<FK, Unique Index>>
+    created_at: TIMESTAMP
+}
+
+entity comments {
+    *id: BIGINT <<PK>>
+    --
+    listing_id: BIGINT <<FK>>
+    user_id: BIGINT <<FK>>
+    content: TEXT
+    created_at: TIMESTAMP
+}
+
+entity messages {
+    *id: BIGINT <<PK>>
+    --
+    sender_id: BIGINT <<FK>>
+    receiver_id: BIGINT <<FK>>
+    content: TEXT
+    created_at: TIMESTAMP
+    read_at: TIMESTAMP
+}
+
+listings "1" ||--o{ "0..*\n" likes : liked by
+users "1" ||--o{ "\n0..*" likes : made
+listings "1" ||--o{ "\n0..*" comments : commented on by
+users "\n1" ||--o{ "\n0..*" comments : made
+users "\n1" ||--o{ "\n0..*" messages : sender_id (Sends)
+users "1" ||--o{ "\n0..*" messages : receiver_id (Receives)
+
+' =========================
+' 5. NOTIFICATIONS
+' =========================
+
+entity email_listings_notifications {
+    *id: BIGINT <<PK>>
+    --
+    user_id: BIGINT <<FK>>
+    listing_id: BIGINT <<FK>>
+    type: VARCHAR(20)
+    status: VARCHAR(20)
+    reason: TEXT
+    created_at: TIMESTAMP
+    sent_at: TIMESTAMP
+}
+
+entity email_user_notifications {
+    *id: BIGINT <<PK>>
+    --
+    user_id: BIGINT <<FK>>
+    type: VARCHAR(20)
+    status: VARCHAR(20)
+    reason: TEXT
+    created_at: TIMESTAMP
+    sent_at: TIMESTAMP
+}
+
+users "1" ||--o{ "\n0..*" email_listings_notifications : notified
+listings "1" ||--o{ "\n0..*" email_listings_notifications : referenced
+users "1" ||--o{ "\n0..*" email_user_notifications : notified
+
+entity sales {
+    *id: BIGINT <<PK>>
+    --
+    listing_id: BIGINT <<FK>>
+    buyer_id: BIGINT <<FK>>
+    sale_price: DECIMAL(10,2)
+    sale_date: TIMESTAMP
+}
+
+entity visitor_stats {
+    *id: BIGINT <<PK>>
+    --
+    date: DATE
+    visitor_count: INT
+    buyer_count: INT
+    new_reseller_count: INT
+}
+
+@enduml

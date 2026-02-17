@@ -1,0 +1,41 @@
+@startuml
+title Item Submission - Automatic Acceptance Workflow
+
+actor Reseller
+participant System
+database Database
+participant "Email Service" as EmailService
+actor Tara as Admin
+
+' 1. Reseller Submits New Item (Automatic Acceptance)
+Reseller -> System: Submit new item
+activate System
+System -> System: Validate fields
+System -> Database: Save item (status: accepted)
+activate Database
+Database --> System: Confirmation
+deactivate Database
+System -> EmailService: Send confirmation email (Item Accepted)
+activate EmailService
+deactivate System
+EmailService --> Reseller: Confirmation email
+EmailService --> Admin: New Listing email
+deactivate EmailService
+
+' 2. Admin Optional Action: Delete Listing
+group Optional Listing Management (Admin Web Portal)
+    alt Admin Decides to Delete Listing
+        Admin -> System: Delete listing (item ID)
+        activate System
+        System -> Database: Delete item
+        activate Database
+        Database --> System: Deletion confirmation
+        deactivate Database
+        System --> Admin: Success notification
+        deactivate System
+    else Admin Takes No Action
+        note over Admin: Listing remains active
+    end
+end group
+
+@enduml

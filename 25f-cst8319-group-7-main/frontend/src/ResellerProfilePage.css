@@ -1,0 +1,22 @@
+.reseller-profile-container {
+  background-color: #fff;
+  border-radius: 12px;
+}
+
+/* Keep your custom character counter and animations */
+textarea.form-control {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Toast styles remain same */
+.custom-toast { border-radius: 10px; }
+
+/* Maintain modal fade transition if you want custom animation */
+.modal.fade.show.d-block .modal-dialog {
+  animation: slideIn 0.3s ease forwards;
+}
+@keyframes slideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

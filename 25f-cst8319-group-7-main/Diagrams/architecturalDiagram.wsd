@@ -1,0 +1,50 @@
+@startuml
+
+actor User
+
+package "Frontend (View Layer)\n**React.js**" {
+    component [User Interface\n(HTML, CSS, JS)] as UI
+    component [API Calls\n(Axios / Fetch)] as API_Calls
+}
+
+package "Backend (Controller + Service Layer)\n**Spring Boot**" {
+    component [Controller\n(REST API Endpoints)] as Controller
+    component [Service Layer\n(Business Logic)] as Service_Layer
+}
+
+package "Data Layer (Model)\n**Hibernate + MySQL**" {
+    component [Model Classes\n(Java Entities)] as Model_Classes
+    
+    ' << NEW ADDITION: Repository Layer >>
+    component [Repository Layer\n(JPA/Hibernate)] as Repository
+    
+    database "MySQL Database" as DB
+}
+
+' --- Relationships ---
+
+' User Interactions
+User --> UI : Interacts via Browser
+UI <.. User : Displays UI Updates
+
+' Frontend Flow
+UI --> API_Calls
+API_Calls --> Controller : RESTful API Call
+Controller --> API_Calls : JSON Response
+API_Calls --> UI : Renders Data
+
+' Backend Flow
+Controller --> Service_Layer : Delegates Logic
+
+' << UPDATED DATA FLOW: Service Layer now talks to the Repository >>
+Service_Layer --> Repository : Requests Data Access
+
+' Data Layer Flow
+Repository --> Model_Classes : Accesses Data Models
+Model_Classes --> Repository : Query Results
+
+' << NEW RELATIONSHIP: Repository connects to the Database >>
+Repository --> DB : CRUD Operations
+DB --> Repository : Query Results
+
+@enduml

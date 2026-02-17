@@ -1,0 +1,49 @@
+@startuml
+actor User
+participant "Frontend\n(React)" as FE
+participant "Backend\n(Controller)" as Controller
+participant "Backend\n(Service)" as Service
+participant "Backend\n(Repository)" as ListingRepo
+database "MySQL" as db
+database "Local Storage\non Frontend" as Storage
+
+User -> FE: Navigate to /listings
+FE -> Controller: GET /api/listings
+Controller -> Service: getAllListings()
+
+Service -> ListingRepo: findAllListings()
+ListingRepo -> db: SELECT * FROM listings
+db --> ListingRepo: rows
+ListingRepo --> Service: Listing entities
+
+Service -> ListingRepo: findFilesByListingIds()
+ListingRepo -> db: SELECT * FROM listing_files WHERE listing_id IN (...)
+db --> ListingRepo: rows
+ListingRepo --> Service: File metadata
+
+Service -> Storage: generateSignedUrls(file_paths)
+Storage --> Service: Signed URLs (used directly in the frontend)
+
+Service --> Controller: ListingDTOs (metadata + file URLs)
+Controller --> FE: JSON response
+FE --> User: Render listings page
+@enduml
+
+' more condensed version of the diagram above
+
+' @startuml
+' actor User
+' participant "Frontend (React)" as FE
+' participant "Backend\n(Controller/Service/Repository Layers)" as Backend
+' database "MySQL" as DB
+' participant "MinIO / AWS S3" as Storage
+
+' User -> FE: Navigate to /listings
+' FE -> Backend: GET /api/listings
+' Backend -> DB: Query listings + file metadata
+' DB --> Backend: Rows (listings + file paths)
+' Backend -> Storage: Generate signed URLs (if private bucket)
+' Storage --> Backend: Signed URLs
+' Backend --> FE: JSON (metadata + file URLs)
+' FE --> User: Render listings page
+' @enduml

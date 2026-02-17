@@ -1,0 +1,184 @@
+/**
+ * ThredUp-style listing grid and filters
+ */
+
+/* ----- Page title and toolbar ----- */
+.listings-page .page-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--td-text);
+  margin-bottom: 16px;
+}
+
+.listings-page .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* ----- Filter pills (active filters) ----- */
+.listings-page .filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--td-green-light);
+  color: var(--td-green-hover);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.listings-page .filter-pill .btn-close {
+  font-size: 10px;
+  padding: 0;
+  opacity: 0.7;
+}
+
+/* ----- Sort dropdown ----- */
+.listings-page .sort-dropdown .btn {
+  min-width: 180px;
+  border: 1px solid var(--td-border);
+  border-radius: var(--td-radius);
+  font-size: 14px;
+  color: var(--td-text);
+  background: var(--td-bg);
+}
+
+.listings-page .sort-dropdown .btn:hover {
+  border-color: var(--td-green);
+  color: var(--td-green);
+}
+
+/* ----- Filter row (dropdowns) ----- */
+.listings-page .filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--td-border);
+}
+
+.listings-page .filter-row .form-select,
+.listings-page .filter-row .dropdown .btn {
+  border: 1px solid var(--td-border);
+  border-radius: var(--td-radius);
+  font-size: 14px;
+  padding: 8px 14px;
+  background: var(--td-bg);
+  color: var(--td-text);
+}
+
+.listings-page .filter-row .form-select:focus,
+.listings-page .filter-row .dropdown .btn:focus {
+  border-color: var(--td-green);
+}
+
+/* ----- Product grid – 4 columns, consistent cards ----- */
+.listings-page .listings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+@media (min-width: 576px) {
+  .listings-page .listings-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .listings-page .listings-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ----- Product card – ThredUp style ----- */
+.listings-page .listing-card {
+  background: var(--td-bg);
+  border-radius: var(--td-radius-card);
+  border: 1px solid var(--td-border);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.listings-page .listing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--td-shadow-hover);
+  border-color: var(--td-border);
+}
+
+.listings-page .listing-card .card-img-top {
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--td-bg-alt);
+}
+
+.listings-page .listing-card .card-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.listings-page .listing-card .card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--td-text);
+  margin-bottom: 4px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.listings-page .listing-card .card-text,
+.listings-page .listing-card .list-unstyled {
+  font-size: 13px;
+  color: var(--td-text-muted);
+  margin-bottom: 8px;
+}
+
+.listings-page .listing-card .card-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--td-green);
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* ----- Dropdown menu overrides for this page ----- */
+.listings-page .dropdown-menu .dropdown-item.active {
+  background-color: var(--td-green-light);
+  color: var(--td-green-hover);
+}
+
+.listings-page .dropdown-menu .dropdown-item:hover {
+  background-color: var(--td-green-light);
+}
+
+.listings-page .dropdown-menu {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+/* ----- Empty / loading state ----- */
+.listings-page .loading-msg,
+.listings-page .error-msg {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--td-text-muted);
+}
+
+.listings-page .error-msg {
+  color: #c00;
+}

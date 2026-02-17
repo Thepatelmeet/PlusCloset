@@ -1,0 +1,49 @@
+@startuml
+title Listing Creation Sequence with Activation
+
+actor User
+participant "Frontend (React)" as FE
+participant "FileUploadController" as UploadCtrl
+participant "FileStorageService" as StorageSvc
+participant "ListingController" as ListingCtrl
+participant "ListingRepository" as ListingRepo
+database "Filesystem\n(Frontend Folder)" as FS
+database "MySQL" as DB
+
+' 1. User Interaction (Initial Load)
+User -> FE: Navigate to /create-listing
+activate FE
+
+' 2. Image Upload
+FE -> UploadCtrl: POST /api/upload/image (file)
+activate UploadCtrl
+UploadCtrl -> StorageSvc: storeFile(file)
+activate StorageSvc
+StorageSvc -> FS: save UUID.jpg
+activate FS
+FS --> StorageSvc: path
+deactivate FS
+StorageSvc --> UploadCtrl: /images/listings/{uuid}.jpg
+deactivate StorageSvc
+UploadCtrl --> FE: 200 OK {path}
+deactivate UploadCtrl
+
+' 3. Listing Data Submission
+FE -> ListingCtrl: POST /api/listings/with-images {imagePaths, data}
+activate ListingCtrl
+ListingCtrl -> ListingRepo: save(listing)
+activate ListingRepo
+ListingRepo -> DB: INSERT listing + images
+activate DB
+DB --> ListingRepo: saved entity
+deactivate DB
+ListingRepo --> ListingCtrl: savedListing
+deactivate ListingRepo
+ListingCtrl --> FE: 200 OK {saved DTO}
+deactivate ListingCtrl
+
+' 4. Final Display
+FE --> User: Show success
+deactivate FE
+
+@enduml

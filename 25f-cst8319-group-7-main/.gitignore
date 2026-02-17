@@ -1,0 +1,52 @@
+# --------------------
+# Project Directories
+# --------------------
+/node_modules/
+/backend/target/
+/backend/build/
+
+# --------------------
+# Backend (Java/Maven)
+# --------------------
+# Maven build files
+pom.xml.tag
+pom.xml.bak
+release.properties
+dependency-reduced-pom.xml
+*.jar
+*.war
+*.ear
+
+# Eclipse/VS Code files
+.classpath
+.project
+.settings/
+.vscode/
+.DS_Store
+
+# IntelliJ files
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# --------------------
+# Frontend (React/Node)
+# --------------------
+# Compiled output
+/frontend/build
+/frontend/dist
+
+# npm files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-cache
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
