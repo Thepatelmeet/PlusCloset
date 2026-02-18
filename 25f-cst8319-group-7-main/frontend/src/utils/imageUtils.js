@@ -39,4 +39,16 @@ export function getListingImageUrl(path) {
   return "/images/listings/" + filename;
 }
 
+/**
+ * Safe onError handler for <img> tags.
+ * Prevents infinite loop if DEFAULT_IMAGE itself fails to load.
+ * Usage: <img onError={imgOnError} ... />
+ */
+export function imgOnError(e) {
+  if (!e.currentTarget.dataset.errored) {
+    e.currentTarget.dataset.errored = "1";
+    e.currentTarget.src = DEFAULT_IMAGE;
+  }
+}
+
 export { DEFAULT_IMAGE };

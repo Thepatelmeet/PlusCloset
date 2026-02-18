@@ -330,8 +330,13 @@ export default function ListingsPage({ searchQuery: propSearchQuery }) {
                                         src={getListingImage(listing)}
                                         alt={listing.title}
                                         className="listing-card-img"
-                                        onError={e => (e.currentTarget.src = DEFAULT_IMAGE)}
+                                        onError={e => {
+                                            if (e.currentTarget.src !== window.location.origin + DEFAULT_IMAGE) {
+                                                e.currentTarget.src = DEFAULT_IMAGE;
+                                            }
+                                        }}
                                         loading="lazy"
+                                        decoding="async"
                                     />
 
                                     {/* Badge */}

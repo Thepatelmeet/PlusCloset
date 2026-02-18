@@ -11,7 +11,7 @@ import { ToastContainer, toast, Slide } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useAuth } from "../context/AuthProvider.jsx";
 import { useNavigate } from "react-router-dom";
-import { getListingImageUrl, DEFAULT_IMAGE } from "../utils/imageUtils";
+import { getListingImageUrl, DEFAULT_IMAGE, imgOnError } from "../utils/imageUtils";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const naPhoneRegex = /^(?:1\s*[-.]?)?\(?([0-9]{3})\)?[-.\s]*([0-9]{3})[-.\s]*([0-9]{4})$/;
@@ -302,7 +302,7 @@ function ResellerProfilePage() {
                                                 src={getListingImg(listing)}
                                                 alt={listing.title}
                                                 className="listing-card-img"
-                                                onError={e => (e.currentTarget.src = DEFAULT_IMAGE)}
+                                                onError={imgOnError}
                                                 loading="lazy"
                                             />
                                             <span className="listing-card-badge">Active</span>

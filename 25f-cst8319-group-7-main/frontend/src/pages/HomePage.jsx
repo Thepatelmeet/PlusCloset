@@ -331,8 +331,13 @@ export default function HomePage() {
                       src={getListingImage(listing)}
                       alt={listing.title}
                       className="arrival-card-img"
-                      onError={e => (e.currentTarget.src = DEFAULT_IMAGE)}
+                      onError={e => {
+                        if (e.currentTarget.src !== window.location.origin + DEFAULT_IMAGE) {
+                          e.currentTarget.src = DEFAULT_IMAGE;
+                        }
+                      }}
                       loading="lazy"
+                      decoding="async"
                     />
                     <span className="arrival-card-badge">New</span>
                     <button

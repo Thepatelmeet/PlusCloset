@@ -2,14 +2,14 @@
  * Filename: MyListingsPage.jsx
  * Purpose: Page for resellers to view and manage their listings.
  * 
- * Author: Han
+ * Author: Meet Patel
  * Date: 2025-11-30
  * Version: 1.0
  */
 
 import { useState, useEffect } from "react";
 import { getApiBase } from "../config/api";
-import { getListingImageUrl, DEFAULT_IMAGE } from "../utils/imageUtils";
+import { getListingImageUrl, DEFAULT_IMAGE, imgOnError } from "../utils/imageUtils";
 import { useAuth } from "../context/AuthProvider";
 
 export default function MyListingsPage() {
@@ -314,7 +314,7 @@ export default function MyListingsPage() {
                             className="card-img-top"
                             alt={item.title}
                             style={{ height: "200px", objectFit: "cover" }}
-                            onError={(e) => (e.currentTarget.src = DEFAULT_IMAGE)}
+                            onError={imgOnError}
                         />
                     ) : (
                         <img

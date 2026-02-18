@@ -6,7 +6,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import "../ListingDetailPage.css";
-import { getListingImageUrl, DEFAULT_IMAGE } from "../utils/imageUtils";
+import { getListingImageUrl, DEFAULT_IMAGE, imgOnError } from "../utils/imageUtils";
 import { getApiBase } from "../config/api";
 
 export default function ListingDetailPage() {
@@ -107,7 +107,7 @@ export default function ListingDetailPage() {
                                 className={`ldp-thumb${selectedImage === url ? " active" : ""}`}
                                 onClick={() => setSelectedImage(url)}
                             >
-                                <img src={url} alt={`View ${i + 1}`} onError={e => (e.currentTarget.src = DEFAULT_IMAGE)} />
+                                <img src={url} alt={`View ${i + 1}`} onError={imgOnError} loading="lazy" decoding="async" />
                             </button>
                         ))}
                     </div>
@@ -118,7 +118,8 @@ export default function ListingDetailPage() {
                             src={selectedImage || DEFAULT_IMAGE}
                             alt={listing.title}
                             className="ldp-main-img"
-                            onError={e => (e.currentTarget.src = DEFAULT_IMAGE)}
+                            onError={imgOnError}
+                            decoding="async"
                         />
                         {/* Wishlist on image */}
                         <button
@@ -283,8 +284,9 @@ export default function ListingDetailPage() {
                                     <img
                                         src={getImg(rel)}
                                         alt={rel.title}
-                                        onError={e => (e.currentTarget.src = DEFAULT_IMAGE)}
+                                        onError={imgOnError}
                                         loading="lazy"
+                                        decoding="async"
                                     />
                                 </div>
                                 <div className="ldp-related-body">
