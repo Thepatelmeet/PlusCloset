@@ -1,6 +1,13 @@
 /**
- * Resolve listing image path so it loads from the backend.
- * Backend serves uploaded images at /api/files/images/listings/{filename}
+ * Resolve listing image path.
+ *
+ * Strategy (fastest first):
+ *  1. Full external URL (MinIO / S3) → use as-is
+ *  2. Path starts with /images/listings/ → serve directly from Vite public folder
+ *     (files live in frontend/public/images/listings/ so Vite serves them at /images/listings/*)
+ *  3. Already an /api/files/ path → use as-is
+ *  4. Bare filename → /images/listings/{filename}
+ *  5. Fallback → default placeholder
  */
 const DEFAULT_IMAGE = "/images/listings/default.svg";
 
@@ -8,18 +15,28 @@ export function getListingImageUrl(path) {
   if (!path || typeof path !== "string") return DEFAULT_IMAGE;
   const trimmed = path.trim().replace(/\\/g, "/");
   if (!trimmed) return DEFAULT_IMAGE;
-  // Already a full URL (e.g. external/MinIO) - use as-is
+
+  // 1. Full external URL (MinIO / AWS S3 / CDN)
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
-  // Default placeholder - serve from frontend public
-  if (/default\.(svg|jpg|jpeg|png)$/i.test(trimmed)) return trimmed.startsWith("/") ? trimmed : "/" + trimmed;
-  // Paths like /images/listings/xyz.jpg or images/listings/xyz.jpg → backend at /api/files/images/listings/xyz.jpg
-  const normalized = trimmed.startsWith("/") ? trimmed : "/" + trimmed;
-  if (normalized.startsWith("/images/listings/")) {
-    return "/api/files" + normalized;
+
+  // 2. Default placeholder — serve from public folder
+  if (/default\.(svg|jpg|jpeg|png)$/i.test(trimmed)) {
+    return trimmed.startsWith("/") ? trimmed : "/" + trimmed;
   }
-  // Backend still serves at /api/files/images/listings/{filename}
+
+  const normalized = trimmed.startsWith("/") ? trimmed : "/" + trimmed;
+
+  // 3. Path like /images/listings/uuid.jpg → serve directly from Vite public (fastest, no proxy)
+  if (normalized.startsWith("/images/listings/")) {
+    return normalized; // Vite serves frontend/public/* at /*
+  }
+
+  // 4. Already an /api/files/ path
   if (normalized.startsWith("/api/files/")) return normalized;
-  return "/api/files/images/listings/" + trimmed.split("/").pop();
+
+  // 5. Bare filename → public folder
+  const filename = trimmed.split("/").pop();
+  return "/images/listings/" + filename;
 }
 
 export { DEFAULT_IMAGE };
