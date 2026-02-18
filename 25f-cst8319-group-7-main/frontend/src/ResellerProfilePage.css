@@ -1,22 +1,345 @@
-.reseller-profile-container {
-  background-color: #fff;
-  border-radius: 12px;
+/* ============================================================
+   Plus Closet – Reseller Profile Page (Rec 7)
+   Seller storefront: cover, avatar, stats, tabs, grid
+   ============================================================ */
+
+.rpp-page {
+  background: var(--pc-bg-alt);
+  min-height: calc(100vh - 116px);
 }
 
-/* Keep your custom character counter and animations */
-textarea.form-control {
-  resize: vertical;
-  min-height: 80px;
+/* ── View toggle ── */
+.rpp-view-toggle {
+  display: flex;
+  gap: 0;
+  background: var(--pc-bg);
+  border-bottom: 1px solid var(--pc-border);
+  padding: 0 32px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-/* Toast styles remain same */
-.custom-toast { border-radius: 10px; }
-
-/* Maintain modal fade transition if you want custom animation */
-.modal.fade.show.d-block .modal-dialog {
-  animation: slideIn 0.3s ease forwards;
+.rpp-toggle-btn {
+  padding: 14px 24px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-family: var(--pc-font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
 }
-@keyframes slideIn {
-  from { transform: translateY(-20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+
+.rpp-toggle-btn:hover { color: var(--pc-primary); }
+.rpp-toggle-btn.active { color: var(--pc-primary); border-bottom-color: var(--pc-primary); }
+
+/* ══════════════════════════════════════════════
+   STOREFRONT
+══════════════════════════════════════════════ */
+.rpp-storefront { max-width: 1200px; margin: 0 auto; }
+
+/* Cover banner */
+.rpp-cover {
+  position: relative;
+  min-height: 220px;
+  background: linear-gradient(135deg, #1C1C2E 0%, #3D1A2E 60%, #C2185B 100%);
+  overflow: hidden;
+}
+
+.rpp-cover-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(28,28,46,0.3) 0%, rgba(28,28,46,0.7) 100%);
+}
+
+.rpp-cover-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 32px 32px 28px;
+  flex-wrap: wrap;
+}
+
+/* Avatar */
+.rpp-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pc-primary), var(--pc-accent));
+  border: 4px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+
+.rpp-avatar-emoji { line-height: 1; }
+
+.rpp-cover-info { flex: 1; min-width: 200px; }
+
+.rpp-display-name {
+  font-family: var(--pc-font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.rpp-username {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 6px;
+}
+
+.rpp-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.rpp-stars { color: var(--pc-gold); font-size: 14px; letter-spacing: 1px; }
+.rpp-rating-val { font-size: 14px; font-weight: 700; color: #fff; }
+.rpp-rating-count { font-size: 12px; color: rgba(255,255,255,0.65); }
+
+.rpp-bio {
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  margin: 0 0 6px;
+  font-style: italic;
+}
+
+.rpp-location {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  display: flex;
+  align-items: center;
+}
+
+/* Cover action buttons */
+.rpp-cover-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.rpp-btn-follow {
+  background: var(--pc-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--pc-radius-pill);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s, transform 0.15s;
+  font-family: var(--pc-font-body);
+}
+
+.rpp-btn-follow:hover { background: var(--pc-primary-hover); transform: translateY(-1px); }
+
+.rpp-btn-message {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  border-radius: var(--pc-radius-pill);
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+  font-family: var(--pc-font-body);
+}
+
+.rpp-btn-message:hover { background: rgba(255,255,255,0.25); }
+
+.rpp-btn-share {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+
+.rpp-btn-share:hover { background: rgba(255,255,255,0.25); }
+
+/* Stats bar */
+.rpp-stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: var(--pc-bg);
+  border-bottom: 1px solid var(--pc-border);
+  padding: 16px 32px;
+  flex-wrap: wrap;
+}
+
+.rpp-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0 32px;
+}
+
+.rpp-stat-num {
+  font-family: var(--pc-font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--pc-dark);
+  line-height: 1;
+}
+
+.rpp-stat-label {
+  font-size: 12px;
+  color: var(--pc-text-muted);
+  font-family: var(--pc-font-body);
+}
+
+.rpp-stat-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--pc-border);
+}
+
+/* Category tabs */
+.rpp-tabs-wrap {
+  background: var(--pc-bg);
+  border-bottom: 1px solid var(--pc-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.rpp-tabs-wrap::-webkit-scrollbar { display: none; }
+
+.rpp-tabs {
+  display: flex;
+  padding: 0 24px;
+  width: max-content;
+  min-width: 100%;
+}
+
+.rpp-tab {
+  padding: 14px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-family: var(--pc-font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--pc-text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rpp-tab:hover { color: var(--pc-primary); }
+.rpp-tab.active { color: var(--pc-primary); border-bottom-color: var(--pc-primary); font-weight: 700; }
+
+.rpp-tab-count {
+  background: var(--pc-primary);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Listings section */
+.rpp-listings-section { padding: 28px 32px 48px; }
+
+.rpp-listings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.rpp-empty {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--pc-text-muted);
+}
+
+.rpp-empty h4 {
+  font-family: var(--pc-font-heading);
+  color: var(--pc-dark);
+  margin: 12px 0 8px;
+}
+
+/* ══════════════════════════════════════════════
+   SETTINGS VIEW
+══════════════════════════════════════════════ */
+.rpp-settings {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 0 24px;
+}
+
+.rpp-settings-card {
+  background: var(--pc-bg);
+  border-radius: var(--pc-radius-card);
+  border: 1px solid var(--pc-border);
+  padding: 32px;
+  box-shadow: var(--pc-shadow-card);
+}
+
+.rpp-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.rpp-settings-header h2 {
+  font-family: var(--pc-font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pc-dark);
+  margin: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .rpp-cover-content { padding: 24px 16px 20px; flex-direction: column; align-items: flex-start; }
+  .rpp-stats-bar { gap: 0; padding: 12px 16px; }
+  .rpp-stat { padding: 0 16px; }
+  .rpp-listings-section { padding: 20px 16px 80px; }
+  .rpp-listings-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .rpp-settings { padding: 0 16px; }
+  .rpp-settings-card { padding: 20px 16px; }
+  .rpp-view-toggle { padding: 0 16px; }
 }

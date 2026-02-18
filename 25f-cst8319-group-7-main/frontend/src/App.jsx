@@ -26,6 +26,11 @@ import VerifyEmail from './pages/VerifyEmail.jsx'
 import OAuth2RedirectHandler from "./pages/OAuth2RedirectHandler"
 import CookieConsent from "./components/CookieConsent.jsx"
 import AppFooter from "./components/AppFooter.jsx"
+import BackToTop from "./components/BackToTop.jsx"
+import CartPage from "./pages/CartPage.jsx"
+import WishlistPage from "./pages/WishlistPage.jsx"
+import SizeGuidePage from "./pages/SizeGuidePage.jsx"
+import NotFoundPage from "./pages/NotFoundPage.jsx"
 
 // ── Mega-menu category data ──────────────────────────────────
 const MEGA_MENU = {
@@ -369,14 +374,17 @@ function App() {
             <Route path="/oauth2/redirect" element={<OAuth2RedirectHandler />} />
             <Route path="/verify-email" element={<VerifyEmail />} />
             <Route path="/listing/:id" element={<ListingDetailPage />} />
-            <Route path="/wishlist" element={<ListingsPage searchQuery={searchQuery} />} />
-            <Route path="/cart" element={<ListingsPage searchQuery={searchQuery} />} />
+            <Route path="/wishlist" element={<WishlistPage />} />
+            <Route path="/cart" element={<CartPage />} />
             <Route path="/shop" element={<ListingsPage searchQuery={searchQuery} />} />
+            <Route path="/size-guide" element={<SizeGuidePage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
       </div>
 
       <AppFooter />
+      <BackToTop />
       <CookieConsent />
 
       {/* ══════════════════════════════════════════════
