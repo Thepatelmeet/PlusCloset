@@ -1,0 +1,99 @@
+.info-page-wrap {
+  max-width: 1100px;
+  margin: 36px auto;
+  padding: 0 16px 32px;
+}
+
+.info-hero-card,
+.info-section-card {
+  background: var(--pc-bg);
+  border: 1px solid var(--pc-border);
+  border-radius: 16px;
+  box-shadow: var(--pc-shadow);
+}
+
+.info-hero-card {
+  padding: 28px;
+  margin-bottom: 22px;
+}
+
+.info-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--pc-primary);
+}
+
+.info-title {
+  margin: 8px 0 10px;
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  color: var(--pc-dark);
+}
+
+.info-lead {
+  margin: 0;
+  color: var(--pc-text-muted);
+  max-width: 780px;
+}
+
+.info-section-card {
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.info-section-title {
+  margin-bottom: 14px;
+  color: var(--pc-dark);
+}
+
+.info-quote {
+  border-left: 4px solid var(--pc-primary);
+  background: var(--pc-primary-light);
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-top: 16px;
+}
+
+.guide-table thead {
+  background: var(--pc-primary);
+  color: #fff;
+}
+
+.guide-table.table {
+  border-color: var(--pc-border);
+}
+
+.guide-pill {
+  display: inline-flex;
+  align-items: center;
+  margin: 4px 6px 4px 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--pc-primary-light);
+  color: var(--pc-primary-hover);
+  border: 1px solid rgba(18, 122, 105, 0.18);
+}
+
+.guide-list-item {
+  border-color: var(--pc-border) !important;
+  color: var(--pc-text);
+}
+
+.guide-code {
+  background: var(--pc-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin-right: 8px;
+}
+
+.guide-brand-list li {
+  padding: 2px 0;
+  color: var(--pc-text);
+}

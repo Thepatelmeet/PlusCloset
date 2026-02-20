@@ -1,6 +1,6 @@
 /**
  * Plus Closet – Brand Identity
- * Warm, feminine, empowering palette for women ages 24–29
+ * Refreshed with a modern marketplace palette inspired by ThredUp-like styling
  * Typography: Playfair Display (headings) + Inter (body)
  */
 
@@ -8,30 +8,30 @@
 
 :root {
   /* ── Brand Colors ── */
-  --pc-primary:        #C2185B;   /* Deep Rose/Magenta – CTAs, buttons, accents */
-  --pc-primary-hover:  #AD1457;   /* Darker rose on hover */
-  --pc-primary-light:  #FCE4EC;   /* Soft blush – backgrounds, highlights */
-  --pc-secondary:      #F8BBD0;   /* Soft Blush */
-  --pc-accent:         #FF6F91;   /* Coral Pink – hover states, badges */
-  --pc-gold:           #F9A825;   /* Warm Gold – sale badges, "New" tags */
-  --pc-gold-light:     #FFF8E1;   /* Gold tint background */
+  --pc-primary:        #127a69;   /* Marketplace green */
+  --pc-primary-hover:  #0f695a;   /* Darker green on hover */
+  --pc-primary-light:  #e8f5f2;   /* Soft mint tint */
+  --pc-secondary:      #9fd8ce;   /* Light teal */
+  --pc-accent:         #1e9e89;   /* Fresh teal accent */
+  --pc-gold:           #f1b84b;   /* Warm gold – sale badges, "New" tags */
+  --pc-gold-light:     #fff8e8;   /* Gold tint background */
 
   /* ── Neutrals ── */
-  --pc-dark:           #1C1C2E;   /* Deep Navy – text, headers */
-  --pc-text:           #2D2D2D;   /* Body text */
-  --pc-text-muted:     #6B6B6B;   /* Muted / secondary text */
-  --pc-border:         #EDEDED;   /* Borders, dividers */
-  --pc-bg:             #FFFFFF;   /* White backgrounds */
-  --pc-bg-alt:         #FFF5F7;   /* Warm white – page background */
-  --pc-bg-hover:       #FFF0F3;   /* Hover background */
-  --pc-bg-section:     #FDF6F8;   /* Section backgrounds */
+  --pc-dark:           #1f2b2d;   /* Deep neutral for headings */
+  --pc-text:           #273033;   /* Body text */
+  --pc-text-muted:     #66757b;   /* Muted / secondary text */
+  --pc-border:         #dfe8e6;   /* Borders, dividers */
+  --pc-bg:             #ffffff;   /* White backgrounds */
+  --pc-bg-alt:         #f5faf9;   /* Cool white page background */
+  --pc-bg-hover:       #edf7f4;   /* Hover background */
+  --pc-bg-section:     #f0f8f6;   /* Section backgrounds */
 
   /* ── UI Tokens ── */
   --pc-radius:         6px;
   --pc-radius-card:    12px;
   --pc-radius-pill:    50px;
-  --pc-shadow:         0 2px 8px rgba(194, 24, 91, 0.08);
-  --pc-shadow-hover:   0 6px 20px rgba(194, 24, 91, 0.15);
+  --pc-shadow:         0 2px 10px rgba(18, 122, 105, 0.08);
+  --pc-shadow-hover:   0 8px 24px rgba(18, 122, 105, 0.16);
   --pc-shadow-card:    0 1px 4px rgba(0, 0, 0, 0.07);
 
   /* ── Typography ── */
@@ -186,7 +186,7 @@ a:hover {
 .form-control:focus,
 .form-select:focus {
   border-color: var(--pc-primary);
-  box-shadow: 0 0 0 0.2rem rgba(194, 24, 91, 0.18);
+  box-shadow: 0 0 0 0.2rem rgba(18, 122, 105, 0.18);
   outline: none;
 }
 

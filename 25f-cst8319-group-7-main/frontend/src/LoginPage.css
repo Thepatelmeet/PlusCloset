@@ -1,90 +1,173 @@
-
 .login-page {
-  /* background-color: hsl(240, 14%, 99%); */
-  background-color: white;
-  min-height: 0vh; /* Full viewport height */
+  min-height: calc(100vh - 120px);
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: Arial, sans-serif;
+  padding: 32px 16px;
+  background:
+    radial-gradient(circle at 10% 10%, rgba(159, 216, 206, 0.2), transparent 35%),
+    radial-gradient(circle at 90% 90%, rgba(30, 158, 137, 0.12), transparent 30%),
+    var(--pc-bg-alt);
 }
 
 .login-container {
-  background-color: #f8f9fa;
-  padding: 40px;
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); 
   width: 100%;
-  max-width: 380px; /* Max width for the form container */
-  text-align: center; 
-  color: #333; 
-  border: 1px solid #0056b3; 
+  max-width: 560px;
+  padding: 32px;
+  border-radius: 18px;
+  border: 1px solid var(--pc-border);
+  background: var(--pc-bg);
+  box-shadow: var(--pc-shadow-hover);
+  color: var(--pc-text);
+}
+
+.auth-eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pc-primary);
 }
 
 .signin-title {
-  font-size: 1.5em; 
-  margin-bottom: 30px;
-  font-weight: bold;
-  color: #333; 
-  text-align: center; 
+  margin: 8px 0 4px;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--pc-dark);
+}
+
+.auth-subtitle {
+  margin: 0 0 24px;
+  color: var(--pc-text-muted);
+  font-size: 0.98rem;
+}
+
+.login-form {
+  display: grid;
+  gap: 14px;
 }
 
 .form-group {
-  margin-bottom: 25px; 
-  text-align: left; 
+  margin-bottom: 0;
+  text-align: left;
 }
 
 .form-label {
   display: block;
-  margin-bottom: 8px; 
-  font-size: 1.1em; 
-  font-weight: bold;
-  color: #333;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--pc-dark);
 }
 
 .form-input {
-  width: calc(100% - 20px); 
-  padding: 12px 10px;
-  border: none;
-  border-radius: 5px;
-  font-size: 1em;
-  background-color: white; 
-  color: #333; 
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); 
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--pc-border);
+  border-radius: 10px;
+  font-size: 0.96rem;
+  background-color: #fff;
+  color: var(--pc-text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-input:focus {
-  outline: none; 
-  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.5); 
+  outline: none;
+  border-color: var(--pc-primary);
+  box-shadow: 0 0 0 0.2rem rgba(18, 122, 105, 0.14);
 }
 
 .signin-button {
-  background-color: #f8f9fa; 
-  color: #333; 
-  padding: 15px 30px;
+  background: var(--pc-primary);
+  color: #fff;
+  padding: 12px 20px;
   border: none;
-  border-radius: 5px;
-  font-size: 1.1em;
-  font-weight: bold;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
-  width: 50%; 
-  margin-top: 30px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  width: 100%;
+  margin-top: 8px;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .signin-button:hover {
-  background-color: #e2e6ea; 
+  background: var(--pc-primary-hover);
   transform: translateY(-1px);
+  box-shadow: var(--pc-shadow);
 }
 
 .signin-button:active {
-  background-color: #dae0e5; 
   transform: translateY(0);
 }
 
+.google-sign-in-container .btn.btn-link {
+  width: 100%;
+  border: 1px solid var(--pc-border);
+  border-radius: 999px;
+  padding: 10px 14px;
+  text-decoration: none !important;
+  color: var(--pc-text) !important;
+  font-weight: 600;
+  background: #fff;
+}
+
+.google-sign-in-container .btn.btn-link:hover {
+  background: var(--pc-bg-hover);
+  color: var(--pc-primary) !important;
+}
+
+.or-divider {
+  text-align: center;
+  position: relative;
+  margin: 2px 0 12px;
+  color: var(--pc-text-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.or-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px solid var(--pc-border);
+}
+
+.or-divider span {
+  position: relative;
+  padding: 0 12px;
+  background: var(--pc-bg);
+}
+
 .error-message {
-  color: #dc3545; 
-  margin-top: 20px;
-  font-weight: bold;
+  color: #c0392b;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.resend-verification {
+  margin-top: 8px;
+}
+
+.resend-link {
+  color: var(--pc-primary);
+  font-weight: 600;
+}
+
+.auth-footer-text {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--pc-border);
+  color: var(--pc-text-muted);
+  font-size: 0.92rem;
+}
+
+.auth-footer-text a {
+  color: var(--pc-primary);
+  font-weight: 700;
 }

@@ -8,7 +8,7 @@
  */
 
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import '../LoginPage.css';
 import {useAuth} from '../context/AuthProvider.jsx'
 import axios from 'axios';
@@ -72,7 +72,9 @@ function LoginPage() {
     return (
         <div className="login-page">
             <div className="login-container">
+                <p className="auth-eyebrow">Welcome back</p>
                 <h2 className="signin-title">Sign In</h2>
+                <p className="auth-subtitle">Access your closet, saved items, and listings.</p>
                 <form onSubmit={handleSubmit} className="login-form">
                     <div className="form-group">
                         <label htmlFor="username-input" className="form-label">Username:</label>
@@ -119,6 +121,9 @@ function LoginPage() {
                         <a href="#" onClick={(e) => { e.preventDefault(); handleResend() }} className="resend-link">Resend Verification Email</a>
                     </div>
                 )}
+                <div className="auth-footer-text">
+                    Don&apos;t have an account? <Link to="/register">Create one</Link>
+                </div>
             </div>
         </div>
     );

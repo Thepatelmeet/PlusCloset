@@ -8,7 +8,7 @@
  */
 
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { getApiBase } from '../config/api';
 import '../LoginPage.css';
@@ -141,7 +141,9 @@ function RegisterPage() {
     return (
         <div className="login-page">
             <div className="login-container">
+                <p className="auth-eyebrow">Join Plus Closet</p>
                 <h2 className="signin-title">Register</h2>
+                <p className="auth-subtitle">Create your account to buy and sell in minutes.</p>
                 <form onSubmit={handleSubmit} className="login-form">
                     
                     {/* First Name Field */}
@@ -296,6 +298,9 @@ function RegisterPage() {
                     <button type="submit" className="signin-button">Sign Up</button>
                 </form>
                 {message && <p className="error-message">{message}</p>}
+                <div className="auth-footer-text">
+                    Already have an account? <Link to="/login">Sign in</Link>
+                </div>
             </div>
         </div>
     );

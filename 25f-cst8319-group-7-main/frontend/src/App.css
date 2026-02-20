@@ -39,7 +39,7 @@
 }
 
 .app-header-wrapper.scrolled {
-  box-shadow: 0 2px 16px rgba(194, 24, 91, 0.12);
+  box-shadow: 0 2px 16px rgba(18, 122, 105, 0.14);
 }
 
 /* ── Main header ── */
@@ -203,7 +203,7 @@
   background: var(--pc-bg);
   border: 1px solid var(--pc-border);
   border-radius: var(--pc-radius-card);
-  box-shadow: 0 8px 32px rgba(28, 28, 46, 0.14);
+  box-shadow: 0 8px 28px rgba(18, 122, 105, 0.18);
   z-index: 2000;
   animation: megaFadeIn 0.18s ease;
 }
@@ -467,14 +467,14 @@
   align-items: center;
   justify-content: center;
   color: #fff;
-  box-shadow: 0 4px 12px rgba(194, 24, 91, 0.4);
+  box-shadow: 0 4px 12px rgba(18, 122, 105, 0.36);
   margin-bottom: 2px;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .app-bottom-nav-sell:hover .app-bottom-nav-sell-btn {
   transform: scale(1.08);
-  box-shadow: 0 6px 18px rgba(194, 24, 91, 0.5);
+  box-shadow: 0 6px 18px rgba(18, 122, 105, 0.44);
 }
 
 /* ── App root ── */

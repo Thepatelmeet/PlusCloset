@@ -9,6 +9,7 @@
  */
 
 import React from 'react';
+import './AboutGuide.css';
 
 const guideData = {
     "sizingGuide": {
@@ -78,7 +79,7 @@ const guideData = {
 
 // Component for visual tags/pills
 const Tag = ({ children }) => (
-    <span className="badge bg-primary text-light m-1 p-2 rounded-pill fs-5">
+    <span className="guide-pill">
         {children}
     </span>
 );
@@ -93,17 +94,17 @@ const BrandList = ({ brands }) => {
     return (
         <div className="row">
             <div className="col-lg-4 col-md-6">
-                <ul className="list-unstyled">
+                <ul className="list-unstyled guide-brand-list">
                     {col1.map(brand => <li key={brand}>{brand}</li>)}
                 </ul>
             </div>
             <div className="col-lg-4 col-md-6">
-                <ul className="list-unstyled">
+                <ul className="list-unstyled guide-brand-list">
                     {col2.map(brand => <li key={brand}>{brand}</li>)}
                 </ul>
             </div>
             <div className="col-lg-4 col-md-12">
-                <ul className="list-unstyled">
+                <ul className="list-unstyled guide-brand-list">
                     {col3.map(brand => <li key={brand}>{brand}</li>)}
                 </ul>
             </div>
@@ -113,19 +114,18 @@ const BrandList = ({ brands }) => {
 
 const GuidePage = () => {
     return (
-        // 'container' class provides responsive centering and padding
-        <div className="container my-5">
-            <h1 className="mb-4">Platform Submission Guide</h1>
-            <p className="lead">This guide details the sizes, categories, and brands we accept, as well as the required condition for all items.</p>
+        <div className="info-page-wrap">
+            <section className="info-hero-card">
+                <p className="info-eyebrow">Submission standards</p>
+                <h1 className="info-title">Platform Submission Guide</h1>
+                <p className="info-lead">This guide details the sizes, categories, and brands we accept, as well as the required item condition tiers.</p>
+            </section>
 
-            <hr className="my-4" />
-
-            {/* Sizing Guide Section */}
-            <section className="mb-5">
-                <h2>{guideData.sizingGuide.title}</h2>
+            <section className="info-section-card">
+                <h2 className="info-section-title h4">{guideData.sizingGuide.title}</h2>
                 {/* 'table' classes for styling and striped rows */}
-                <table className="table table-striped table-bordered">
-                    <thead className="table-dark">
+                <table className="table table-striped table-bordered guide-table">
+                    <thead>
                         <tr>
                             <th>Alpha Size</th>
                             <th>Equivalent Numeric Size (US)</th>
@@ -143,36 +143,30 @@ const GuidePage = () => {
                 <p className="text-muted"><small>* {guideData.sizingGuide.notes}</small></p>
             </section>
 
-            <hr className="my-4" />
-
             {/* Clothing Categories Section */}
-            <section className="mb-5">
-                <h2>{guideData.clothingCategories.title}</h2>
+            <section className="info-section-card">
+                <h2 className="info-section-title h4">{guideData.clothingCategories.title}</h2>
                 <div className="d-flex flex-wrap">
                     {guideData.clothingCategories.mainCategories.map(cat => <Tag key={cat}>{cat}</Tag>)}
                 </div>
             </section>
 
-            <hr className="my-4" />
-
             {/* Item Conditions Section */}
-            <section className="mb-5">
-                <h2>{guideData.conditionTiers.title}</h2>
+            <section className="info-section-card">
+                <h2 className="info-section-title h4">{guideData.conditionTiers.title}</h2>
                 <ul className="list-group list-group-flush">
                     {guideData.conditionTiers.tiers.map(tier => (
-                        <li key={tier.code} className="list-group-item">
-                            <span className="badge bg-primary me-2">{tier.code}</span>
+                        <li key={tier.code} className="list-group-item guide-list-item">
+                            <span className="guide-code">{tier.code}</span>
                             {tier.description}
                         </li>
                     ))}
                 </ul>
             </section>
 
-            <hr className="my-4" />
-
             {/* Footwear, Bags, and Accessories Section */}
-            <section className="mb-5">
-                <h2>Accepted Styles and Accessories</h2>
+            <section className="info-section-card">
+                <h2 className="info-section-title h4">Accepted Styles and Accessories</h2>
 
                 <h3 className="mt-3">{guideData.footwearStyles.title}</h3>
                 <div className="d-flex flex-wrap mb-4">
@@ -190,11 +184,9 @@ const GuidePage = () => {
                 </div>
             </section>
 
-            <hr className="my-4" />
-
             {/* Brands Section */}
-            <section className="mb-5">
-                <h2>{guideData.preferredBrands.title}</h2>
+            <section className="info-section-card mb-0">
+                <h2 className="info-section-title h4">{guideData.preferredBrands.title}</h2>
                 <p>Items from these brands are highly sought after:</p>
                 <BrandList brands={guideData.preferredBrands.brands} />
             </section>
