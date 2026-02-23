@@ -14,6 +14,7 @@ import com.plusclosetdev.backend.Service.CustomOAuth2UserService;
 //import com.plusclosetdev.backend.config.PasswordEncoder;
 
 import org.springframework.boot.web.servlet.ServletContextInitializer;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -37,6 +38,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Configuration
@@ -46,14 +48,24 @@ public class SecurityConfig {
     private final CustomOAuth2UserService oAuth2UserService;
     private final OAuth2LoginSuccessHandler oAuth2SuccessHandler;
     private final PasswordEncoder passwordEncoder;
+    private final String frontendUrl;
+    private final List<String> allowedOrigins;
 
     public SecurityConfig(CustomUserDetailsService userDetailsService,
             CustomOAuth2UserService oAuth2UserService,
-            OAuth2LoginSuccessHandler oAuth2SuccessHandler, PasswordEncoder passwordEncoder) {
+            OAuth2LoginSuccessHandler oAuth2SuccessHandler,
+            PasswordEncoder passwordEncoder,
+            @Value("${app.frontend.url:http://localhost:5173}") String frontendUrl,
+            @Value("${app.cors.allowed-origins:http://localhost:5173,http://localhost:5174,http://localhost:5175,http://localhost:5176,http://localhost:5177,http://localhost:5178,http://localhost:5179,http://localhost:5180,http://127.0.0.1:5173,http://127.0.0.1:5174,http://127.0.0.1:5175,http://127.0.0.1:5176,http://127.0.0.1:5177,http://127.0.0.1:5178}") String allowedOriginsCsv) {
         this.userDetailsService = userDetailsService;
         this.oAuth2UserService = oAuth2UserService;
         this.oAuth2SuccessHandler = oAuth2SuccessHandler;
         this.passwordEncoder = passwordEncoder;
+        this.frontendUrl = frontendUrl;
+        this.allowedOrigins = Arrays.stream(allowedOriginsCsv.split(","))
+                .map(String::trim)
+                .filter(origin -> !origin.isBlank())
+                .toList();
     }
 
     @Bean
@@ -121,7 +133,7 @@ public class SecurityConfig {
                         .invalidateHttpSession(true))
 
                 .oauth2Login(oauth2 -> oauth2
-                        .loginPage("http://localhost:5173/login")
+                        .loginPage(frontendUrl + "/login")
                         .userInfoEndpoint(userInfo -> userInfo
                                 .oidcUserService(customOidcUserService()) // 👈 our new OIDC service
                                 .userService(oAuth2UserService)) // still handles non-OIDC providers
@@ -134,12 +146,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of(
-                "http://localhost:5173", "http://localhost:5174", "http://localhost:5175",
-                "http://localhost:5176", "http://localhost:5177", "http://localhost:5178",
-                "http://localhost:5179", "http://localhost:5180", "http://127.0.0.1:5173",
-                "http://127.0.0.1:5174", "http://127.0.0.1:5175", "http://127.0.0.1:5176",
-                "http://127.0.0.1:5177", "http://127.0.0.1:5178")); // React dev URLs
+        config.setAllowedOrigins(allowedOrigins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
         config.addAllowedHeader("*");

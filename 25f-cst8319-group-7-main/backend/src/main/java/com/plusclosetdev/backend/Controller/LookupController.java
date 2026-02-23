@@ -21,7 +21,6 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.data.domain.Sort;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -35,7 +34,6 @@ import com.plusclosetdev.backend.Model.ClothingCategory;
 
 @RestController
 @RequestMapping("/api/lookups")
-@CrossOrigin(origins = "*")
 public class LookupController {
 
     private final ClothingSizeRepository clothingSizeRepo;

@@ -8,18 +8,20 @@
  */
 
 package com.plusclosetdev.backend.Service;
-import com.plusclosetdev.backend.Repository.UserTokenRepository;
-import com.plusclosetdev.backend.Repository.UserRepository;
-import com.plusclosetdev.backend.Model.UserVerificationToken;
-import com.plusclosetdev.backend.Model.User;
-
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.annotation.Propagation;
 import java.time.LocalDateTime;
 import java.util.Optional;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.plusclosetdev.backend.Model.User;
+import com.plusclosetdev.backend.Model.UserVerificationToken;
+import com.plusclosetdev.backend.Repository.UserRepository;
+import com.plusclosetdev.backend.Repository.UserTokenRepository;
 
 @Service
 public class UserVerificationService {
@@ -27,6 +29,9 @@ public class UserVerificationService {
     private final UserTokenRepository userTokenRepository;
     private final UserRepository userRepository;
     private final EmailService emailService;
+
+    @Value("${app.frontend.url:http://localhost:5173}")
+    private String frontendUrl;
 
     public UserVerificationService(UserTokenRepository userTokenRepository, UserRepository userRepository, EmailService emailService) {
         this.userTokenRepository = userTokenRepository;
@@ -58,7 +63,7 @@ public class UserVerificationService {
     // Send verification email to the user
     public void sendVerificationEmail(User user, String token) {
         String subject = "Email Verification";
-        String verificationLink = "http://localhost:5173/verify-email?token=" + token;
+        String verificationLink = frontendUrl + "/verify-email?token=" + token;
         String body = "Dear " + user.getFirstName() + ",\n\n"
                 + "Please verify your email by clicking the link below:\n"
                 + verificationLink + "\n\n"

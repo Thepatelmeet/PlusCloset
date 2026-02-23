@@ -27,7 +27,6 @@ import jakarta.servlet.http.HttpServletRequest;
  */
 @RestController
 @RequestMapping("/api/profile")
-@CrossOrigin(origins = "*") // allow React frontend
 public class ResellerProfileController {
 
     @Autowired
