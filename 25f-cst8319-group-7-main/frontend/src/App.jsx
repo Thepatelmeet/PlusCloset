@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom'
 import ContactPage from './pages/ContactPage.jsx'
@@ -19,7 +19,6 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import BuyerPage from './pages/BuyerPage.jsx'
 import AdminPage from './pages/AdminPage.jsx'
 import { useAuth } from './context/AuthProvider.jsx'
-import { AuthProvider } from "./context/AuthProvider.jsx"
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import ListingDetailPage from './pages/ListingDetailPage.jsx'
 import VerifyEmail from './pages/VerifyEmail.jsx'
@@ -51,6 +50,29 @@ const MEGA_MENU = {
   },
 };
 
+const SHOP_ROW_LINKS = [
+  { label: "New Arrivals", to: "/listings?sort=newest" },
+  { label: "Women", to: "/listings" },
+  { label: "Designer", to: "/listings?search=designer" },
+  { label: "Premium", to: "/listings?search=premium" },
+  { label: "Dresses", to: "/listings?category=Dresses" },
+  { label: "Shoes", to: "/listings?category=Shoes" },
+  { label: "Bags", to: "/listings?category=Bags" },
+  { label: "Accessories", to: "/listings?category=Accessories" },
+  { label: "Sale", to: "/listings?search=sale" },
+  { label: "Brands", to: "/listings?search=brand" },
+];
+
+const SELL_ROW_LINKS = [
+  { label: "Sell With Us", to: "/create-listing" },
+  { label: "Selling Guide", to: "/guide" },
+  { label: "My Listings", to: "/my-listings" },
+  { label: "Draft Listings", to: "/my-drafts" },
+  { label: "Pricing & Earnings", to: "/sharing-settings" },
+  { label: "Cash Out", to: "/reseller-profile" },
+  { label: "Notifications", to: "/notifications" },
+];
+
 function App() {
   const { currentUser } = useAuth();
   const navigate = useNavigate();
@@ -60,10 +82,8 @@ function App() {
   const [searchInput, setSearchInput] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
+  const [navMode, setNavMode] = useState("shop");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const megaMenuRef = useRef(null);
-  const megaTimerRef = useRef(null);
 
   // Sticky header shrink on scroll
   useEffect(() => {
@@ -78,6 +98,18 @@ function App() {
     setIsSearchOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    const sellPaths = [
+      "/create-listing",
+      "/my-listings",
+      "/my-drafts",
+      "/sharing-settings",
+      "/notifications",
+      "/reseller-profile",
+    ];
+    setNavMode(sellPaths.some(path => location.pathname.startsWith(path)) ? "sell" : "shop");
+  }, [location.pathname]);
+
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchInput.trim()) {
@@ -85,15 +117,6 @@ function App() {
       navigate(`/listings?search=${encodeURIComponent(searchInput.trim())}`);
       setIsSearchOpen(false);
     }
-  };
-
-  const handleMegaEnter = () => {
-    clearTimeout(megaTimerRef.current);
-    setMegaMenuOpen(true);
-  };
-
-  const handleMegaLeave = () => {
-    megaTimerRef.current = setTimeout(() => setMegaMenuOpen(false), 180);
   };
 
   const cartCount = 0; // placeholder — wire to cart state later
@@ -116,130 +139,52 @@ function App() {
         <header className="app-header">
           <div className="app-header-inner">
 
+            <div className="app-header-top-left d-none d-md-flex">
+              <div className="app-mode-toggle" role="tablist" aria-label="Mode selector">
+                <button
+                  type="button"
+                  className={`app-mode-btn${navMode === "shop" ? " active" : ""}`}
+                  onClick={() => setNavMode("shop")}
+                >
+                  Shop
+                </button>
+                <button
+                  type="button"
+                  className={`app-mode-btn${navMode === "sell" ? " active" : ""}`}
+                  onClick={() => setNavMode("sell")}
+                >
+                  Sell
+                </button>
+              </div>
+            </div>
+
             {/* Logo */}
-            <Link to="/" className="app-logo">
+            <Link to="/" className="app-logo app-logo-center">
               <span>Plus</span> Closet
               <p className="app-tagline mb-0">Plus Size Resale Marketplace</p>
             </Link>
 
-            {/* Search bar (desktop) */}
-            <div className="app-search-wrap d-none d-lg-flex align-items-center">
+            {/* Search bar (desktop - right corner) */}
+            <div className="app-search-right d-none d-md-flex align-items-center">
               <form onSubmit={handleSearch} className="w-100">
-                {isSearchOpen ? (
-                  <div className="input-group app-search-input-group">
-                    <span className="input-group-text bg-white border-end-0">
-                      <i className="bi bi-search text-muted"></i>
-                    </span>
-                    <input
-                      type="text"
-                      className="form-control border-start-0"
-                      placeholder="Search brands, styles, sizes..."
-                      value={searchInput}
-                      onChange={e => setSearchInput(e.target.value)}
-                      autoFocus
-                      aria-label="Search"
-                    />
-                    <button type="submit" className="btn btn-primary px-3">
-                      Search
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-outline-secondary"
-                      onClick={() => { setIsSearchOpen(false); setSearchInput(""); }}
-                    >
-                      <i className="bi bi-x-lg"></i>
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    className="app-search-trigger btn w-100 text-start text-muted"
-                    onClick={() => setIsSearchOpen(true)}
-                  >
-                    <i className="bi bi-search me-2"></i>Search brands, styles, sizes...
-                    <i className="bi bi-camera ms-2 opacity-50" title="Visual search"></i>
+                <div className="input-group app-search-input-group">
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Search"
+                    value={searchInput}
+                    onChange={e => setSearchInput(e.target.value)}
+                    aria-label="Search"
+                  />
+                  <button type="submit" className="btn btn-outline-secondary">
+                    <i className="bi bi-camera"></i>
                   </button>
-                )}
+                </div>
               </form>
             </div>
 
-            {/* Desktop nav */}
-            <nav className="app-nav-links d-none d-md-flex align-items-center">
-
-              {/* Shop mega-menu trigger */}
-              <div
-                className="app-mega-trigger"
-                onMouseEnter={handleMegaEnter}
-                onMouseLeave={handleMegaLeave}
-                ref={megaMenuRef}
-              >
-                <button className={`app-nav-btn${megaMenuOpen ? " active" : ""}`}>
-                  <i className="bi bi-shop me-1"></i>Shop
-                  <i className={`bi bi-chevron-${megaMenuOpen ? "up" : "down"} ms-1 small`}></i>
-                </button>
-
-                {/* Mega-menu dropdown */}
-                {megaMenuOpen && (
-                  <div
-                    className="app-mega-menu"
-                    onMouseEnter={handleMegaEnter}
-                    onMouseLeave={handleMegaLeave}
-                  >
-                    <div className="app-mega-inner">
-                      {Object.entries(MEGA_MENU).map(([col, data]) => (
-                        <div key={col} className="app-mega-col">
-                          <div className="app-mega-col-title">
-                            <i className={`bi ${data.icon} me-2`}></i>{col}
-                          </div>
-                          <ul className="app-mega-list">
-                            {data.items.map(item => (
-                              <li key={item}>
-                                <Link
-                                  to={`/listings?category=${encodeURIComponent(item)}`}
-                                  onClick={() => setMegaMenuOpen(false)}
-                                >
-                                  {item}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                          <Link
-                            to={`/listings?category=${encodeURIComponent(col)}`}
-                            className="app-mega-shop-all"
-                            onClick={() => setMegaMenuOpen(false)}
-                          >
-                            {data.shopAll} →
-                          </Link>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <Link to="/create-listing" className="app-nav-sell">
-                <i className="bi bi-tag me-1"></i>Sell
-              </Link>
-              <Link to="/about" className="app-nav-link">About</Link>
-              <Link to="/guide" className="app-nav-link">Guide</Link>
-
-              {!currentUser ? (
-                <>
-                  <Link to="/login" className="btn btn-link app-nav-link p-0">Log in</Link>
-                  <Link to="/register" className="btn btn-primary app-nav-cta">Sign up</Link>
-                </>
-              ) : (
-                <>
-                  {currentUser?.roles?.includes("ROLE_ADMIN") && (
-                    <Link to="/admin" className="btn btn-warning btn-sm">Admin</Link>
-                  )}
-                  <Link to="/logout" className="btn btn-link app-nav-link p-0">Log out</Link>
-                </>
-              )}
-            </nav>
-
-            {/* Header right icons */}
-            <div className="app-header-right">
+            {/* Mobile actions */}
+            <div className="app-header-right d-md-none">
               {/* Mobile search */}
               <button
                 className="btn btn-link p-0 d-lg-none app-header-icon"
@@ -279,6 +224,43 @@ function App() {
               >
                 <i className={`bi bi-${mobileMenuOpen ? "x-lg" : "list"} fs-4`}></i>
               </button>
+            </div>
+          </div>
+
+          <div className="app-secondary-nav d-none d-md-flex">
+            <div className="app-secondary-inner">
+              <div className="app-secondary-links">
+                {(navMode === "shop" ? SHOP_ROW_LINKS : SELL_ROW_LINKS).map(link => (
+                  <Link key={link.label} to={link.to} className="app-secondary-link">
+                    {link.label}
+                  </Link>
+                ))}
+                {currentUser?.roles?.includes("ROLE_ADMIN") && (
+                  <Link to="/admin" className="app-secondary-link app-admin-link">Admin</Link>
+                )}
+                {!currentUser && navMode === "sell" && (
+                  <Link to="/login" className="app-secondary-link">Log in</Link>
+                )}
+              </div>
+
+              <div className="app-secondary-icons">
+                <Link to="/wishlist" className="app-secondary-icon" aria-label="Wishlist">
+                  <i className="bi bi-heart fs-5"></i>
+                </Link>
+                <Link
+                  to={currentUser ? "/reseller-profile" : "/login"}
+                  className="app-secondary-icon"
+                  aria-label="Account"
+                >
+                  <i className="bi bi-person fs-4"></i>
+                </Link>
+                <Link to="/cart" className="app-secondary-icon app-cart-icon" aria-label="Cart">
+                  <i className="bi bi-bag fs-4"></i>
+                  {cartCount > 0 && (
+                    <span className="app-cart-badge">{cartCount}</span>
+                  )}
+                </Link>
+              </div>
             </div>
           </div>
 
