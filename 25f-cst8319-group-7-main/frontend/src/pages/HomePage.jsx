@@ -503,11 +503,11 @@ export default function HomePage() {
 // ── Helper: per-category gradient backgrounds ───────────────
 function getCategoryGradient(name) {
   const gradients = {
-    Dresses:     "linear-gradient(135deg, #FCE4EC 0%, #F48FB1 100%)",
+    Dresses:     "linear-gradient(135deg, #E3F6F2 0%, #6DC6B4 100%)",
     Tops:        "linear-gradient(135deg, #E8EAF6 0%, #9FA8DA 100%)",
     Bottoms:     "linear-gradient(135deg, #E3F2FD 0%, #90CAF9 100%)",
     Shoes:       "linear-gradient(135deg, #FFF8E1 0%, #FFD54F 100%)",
-    Bags:        "linear-gradient(135deg, #F3E5F5 0%, #CE93D8 100%)",
+    Bags:        "linear-gradient(135deg, #E0F2FE 0%, #7CB7D9 100%)",
     Accessories: "linear-gradient(135deg, #E8F5E9 0%, #A5D6A7 100%)",
   };
   return gradients[name] || "linear-gradient(135deg, var(--pc-primary-light), var(--pc-secondary))";
